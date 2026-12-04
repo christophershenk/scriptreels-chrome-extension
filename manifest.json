@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "version": "1.0.0",
+  "name": "ScriptReels — Transcripts for Instagram Reels",
+  "short_name": "ScriptReels",
+  "description": "Open a public Instagram Reel or video post in ScriptReels to get a timestamped transcript, clean text, or SRT subtitles.",
+  "permissions": ["activeTab", "contextMenus", "storage"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "ScriptReels — Transcribe Instagram Reel",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "background": { "service_worker": "service-worker.js", "type": "module" },
+  "commands": {
+    "_execute_action": { "description": "Open ScriptReels popup for the current tab" }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

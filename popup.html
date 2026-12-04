@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>ScriptReels</title>
+  <link rel="stylesheet" href="popup.css">
+  <script type="module" src="popup.js"></script>
+</head>
+<body>
+  <header>
+    <img src="icons/icon-32.png" width="32" height="32" alt="">
+    <h1>ScriptReels</h1>
+  </header>
+  <main>
+    <form id="handoff-form">
+      <p id="feed-note" hidden>On the Reel, choose Share → Copy link, then paste it below.</p>
+      <label for="reel-url">Instagram Reel or video link</label>
+      <input id="reel-url" type="text" inputmode="url" autocomplete="off" spellcheck="false"
+        placeholder="Paste a public Instagram link" aria-describedby="message">
+
+      <label for="preferred-view">Transcript format</label>
+      <select id="preferred-view">
+        <option value="timestamps">Timestamps</option>
+        <option value="clean">Clean text</option>
+        <option value="srt">SRT</option>
+      </select>
+
+      <button id="open-btn" type="submit" disabled>Open in ScriptReels</button>
+      <button id="copy-btn" type="button" hidden>Copy clean link</button>
+      <p id="message" role="status"></p>
+    </form>
+  </main>
+  <footer><a href="https://scriptreels.com/" target="_blank" rel="noopener noreferrer">scriptreels.com</a></footer>
+</body>
+</html>
