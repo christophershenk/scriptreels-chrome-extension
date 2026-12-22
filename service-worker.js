@@ -1,7 +1,22 @@
-import { buildHandoffUrl, parseInstagramUrl } from "./instagram-url.js";
+import { buildHandoffUrl, parseMediaUrl } from "./instagram-url.js";
 
 const MENU_ID = "scriptreels-transcribe-link";
-const hosts = ["instagram.com", "www.instagram.com", "m.instagram.com"];
+const igHosts = ["instagram.com", "www.instagram.com", "m.instagram.com"];
+const targetUrlPatterns = [
+  ...igHosts.flatMap((host) =>
+    ["/reel/*", "/reels/*", "/p/*", "/tv/*", "/*/reel/*", "/*/reels/*", "/*/p/*", "/*/tv/*"]
+      .map((path) => `*://${host}${path}`)
+  ),
+  "*://tiktok.com/*/video/*",
+  "*://www.tiktok.com/*/video/*",
+  "*://tiktok.com/video/*",
+  "*://www.tiktok.com/video/*",
+  "*://tiktok.com/t/*",
+  "*://www.tiktok.com/t/*",
+  "*://m.tiktok.com/v/*",
+  "*://vm.tiktok.com/*",
+  "*://vt.tiktok.com/*",
+];
 
 chrome.runtime.onInstalled.addListener(() => {
   chrome.contextMenus.removeAll(() => {
@@ -9,17 +24,14 @@ chrome.runtime.onInstalled.addListener(() => {
       id: MENU_ID,
       title: "Transcribe with ScriptReels",
       contexts: ["link"],
-      targetUrlPatterns: hosts.flatMap((host) =>
-        ["/reel/*", "/reels/*", "/p/*", "/tv/*", "/*/reel/*", "/*/reels/*", "/*/p/*", "/*/tv/*"]
-          .map((path) => `*://${host}${path}`)
-      ),
+      targetUrlPatterns,
     });
   });
 });
 
 chrome.contextMenus.onClicked.addListener(async (info, tab) => {
   if (info.menuItemId !== MENU_ID) return;
-  const ref = parseInstagramUrl(info.linkUrl);
+  const ref = parseMediaUrl(info.linkUrl);
   if (!ref) return;
 
   try {

@@ -1,13 +1,13 @@
 {
   "manifest_version": 3,
-  "version": "1.0.0",
-  "name": "ScriptReels — Transcripts for Instagram Reels",
+  "version": "1.1.0",
+  "name": "ScriptReels — Instagram Reels & TikTok Transcript",
   "short_name": "ScriptReels",
-  "description": "Open a public Instagram Reel or video post in ScriptReels to get a timestamped transcript, clean text, or SRT subtitles.",
+  "description": "Open any public Instagram Reel or TikTok video in ScriptReels for a free timestamped transcript, clean text, SRT, or VTT.",
   "permissions": ["activeTab", "contextMenus", "storage"],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "ScriptReels — Transcribe Instagram Reel",
+    "default_title": "ScriptReels — Transcribe Instagram Reel or TikTok",
     "default_icon": {
       "16": "icons/icon-16.png",
       "32": "icons/icon-32.png",
